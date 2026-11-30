@@ -9,12 +9,21 @@
 <meta property="og:description" content="Investigation case studies with real lab evidence, detection gaps found, and security tools built.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://taufiqbo.github.io/">
-<meta property="og:image" content="https://taufiqbo.github.io/portrait.webp">
+<meta property="og:image" content="https://taufiqbo.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamad Taufiq, SOC and Blue Team portfolio: I find what default detections miss.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071009">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FD07F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/vendor/lenis.css">
+<script>
+/* hide the hero until the intro animation is ready; never longer than 2.5 s */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m-pending');setTimeout(function(){document.documentElement.classList.remove('m-pending')},2500)}
+</script>
 <style>
 :root{
   --bg:#071009;--bg2:#0A140E;--card:#0C1711;--card2:#0F1D15;--line:#1D3326;--line2:#28463A;
@@ -24,7 +33,8 @@
   --r:12px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-padding-top:84px}
+html:not(.lenis){scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 var(--mono);
   background-image:linear-gradient(rgba(63,208,127,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(63,208,127,.035) 1px,transparent 1px);background-size:44px 44px}
 a{color:inherit;text-decoration:none}
@@ -45,6 +55,7 @@ h1,h2,h3,h4,p{margin:0}
 .brand .ico{width:30px;height:30px;color:var(--green);stroke-width:2}
 .brand em{font-style:normal;color:var(--green)}
 .links{display:flex;flex-wrap:wrap;gap:4px 34px;font-size:17px;font-weight:600}
+.links a{white-space:nowrap}
 .links a{position:relative;padding:18px 2px;color:var(--sec)}
 .links a:hover{color:var(--text)}
 .links a.active{color:var(--text)}
@@ -63,7 +74,7 @@ h1,h2,h3,h4,p{margin:0}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(63,208,127,.18)}
 .status b{color:var(--green);font-weight:500}
 .hero h1{font-size:clamp(36px,4vw,52px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin:16px 0 6px}
-.hero .sub{font-size:clamp(18px,1.9vw,25px);color:var(--sec);font-weight:500;margin-bottom:16px}
+.hero .sub{font-size:clamp(18px,1.9vw,25px);color:var(--sec);font-weight:500;margin-bottom:16px;text-wrap:balance}
 .hero p.intro{color:var(--sec);max-width:640px}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border:1.5px solid var(--sec);border-radius:8px;font-weight:600;font-size:14px;color:var(--text);transition:background .15s,border-color .15s,color .15s}
@@ -97,13 +108,12 @@ h1,h2,h3,h4,p{margin:0}
 .explorer{display:grid;grid-template-columns:262px minmax(0,1fr);gap:22px;align-items:start}
 .side{padding:18px 14px;position:sticky;top:84px}
 .side h2{font-size:21px;color:var(--green);padding:0 8px 14px;border-bottom:1px solid var(--line2);margin-bottom:14px}
-.plist{display:flex;flex-direction:column;gap:10px}
-.pbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);min-height:64px;transition:border-color .15s,background .15s}
+.plist{display:flex;flex-direction:column;gap:10px;isolation:isolate}
+.pbtn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);min-height:64px;transition:border-color .15s,background .15s}
 .pbtn:hover{border-color:var(--line2)}
 .pbtn .ico{width:28px;height:28px;color:var(--sec)}
 .pbtn b{display:block;font-family:var(--sans);font-size:15px;font-weight:600}
 .pbtn small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
-.pbtn[aria-selected="true"]{border:1.5px solid var(--green);background:var(--green-bg)}
 .pbtn[aria-selected="true"] .ico{color:var(--green)}
 .pbtn[aria-selected="true"] small{color:var(--sec)}
 .panel{padding:22px 24px 24px}
@@ -117,12 +127,18 @@ h1,h2,h3,h4,p{margin:0}
 .badge.blue{color:var(--blue);background:var(--blue-bg)}
 .badge.red{color:var(--red);background:var(--red-bg)}
 .pdesc{color:var(--sec);max-width:900px;margin-top:8px}
+.phead-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pending{font-size:12.5px;color:var(--muted);border:1px dashed var(--line2);border-radius:8px;padding:8px 12px}
-.tabs{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 16px}
-.tab{flex:1 1 220px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:8px 14px;border:1px solid var(--line2);border-radius:8px;color:var(--sec);font-size:13.5px;background:var(--bg2)}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 16px;isolation:isolate}
+.tab{position:relative;flex:1 1 220px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:8px 14px;border:1px solid var(--line2);border-radius:8px;color:var(--sec);font-size:13.5px;background:var(--bg2)}
 .tab:hover{color:var(--text);border-color:var(--sec)}
 .tab .ico{width:22px;height:22px}
-.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#04120A;font-weight:700}
+.tab[aria-selected="true"]{border-color:var(--green);color:#04120A;font-weight:700}
+/* selected-item indicators: one element per list, moved (with Flip) into the selected button */
+.ind{position:absolute;inset:-1px;z-index:0;pointer-events:none;border-radius:inherit}
+.pbtn>:not(.ind),.tab>:not(.ind){position:relative;z-index:1}
+.pind{border:1.5px solid var(--green);background:var(--green-bg)}
+.tind{background:var(--green)}
 .case{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
 .case-main{padding:16px}
 .case-main h3{font-size:clamp(18px,1.8vw,22px);font-weight:800}
@@ -202,6 +218,18 @@ h1,h2,h3,h4,p{margin:0}
 .events{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:start}
 .events ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--sec)}
 .events .shot img{height:200px;object-position:center}
+/* ATTACK CHAIN (M365 case) */
+.chain{margin-top:16px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:#0A120D}
+.chain-lbl{display:block;font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:12px}
+.chain-row{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:center}
+.cnode{padding:10px 12px;border:1.5px solid var(--amber);border-radius:8px;background:var(--amber-bg);box-shadow:0 0 0 3px rgba(240,160,75,.08);min-height:100%}
+.cnode.no{border-color:var(--red);background:var(--red-bg);box-shadow:0 0 0 3px rgba(240,123,110,.08)}
+.cnode .ref{display:block;font-size:11.5px;font-weight:700;color:var(--amber)}
+.cnode.no .ref{color:var(--red)}
+.cnode b{display:block;font-size:13.5px;line-height:1.3;margin:2px 0}
+.cnode small{display:block;font-size:11.5px;color:var(--sec);line-height:1.4}
+.conn{display:flex;justify-content:center}
+.conn svg{width:30px;height:12px;overflow:visible;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .contact{margin:72px 0 0;padding:40px;border:1.5px solid var(--green-d);background:linear-gradient(var(--green-bg),var(--green-bg));border-radius:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .contact h2{font-size:clamp(24px,2.6vw,34px);font-weight:800}
 .contact p{color:var(--sec);margin-top:6px}
@@ -259,6 +287,21 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   .log{gap:0 10px;padding-left:0}
   .contact{padding:26px}
 }
+@media (max-width:680px){
+  html{scroll-padding-top:104px}
+  .nav-in{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:2px}
+  .links{flex-wrap:nowrap;overflow-x:auto;gap:22px;font-size:14px;scrollbar-width:none;margin:0 -14px;padding:0 14px;
+    mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .links::-webkit-scrollbar{display:none}
+  .chain-row{grid-template-columns:1fr}
+  .conn{height:26px}
+  .conn svg{transform:rotate(90deg)}
+}
+/* spotlight: a soft glow that follows the cursor (set by js/motion.js).
+   Repeated class only raises specificity above card background shorthands. */
+.spot.spot.spot{background-image:radial-gradient(360px circle at var(--mx,-999px) var(--my,-999px),rgba(63,208,127,.10),transparent 45%)}
+/* intro: hidden until the hero timeline has set its start state */
+.m-pending .hero{visibility:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -289,13 +332,14 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
   <symbol id="i-fire" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M12 3v6M7 9v6M17 9v6M12 15v6"/><rect x="3" y="3" width="18" height="18" rx="1.5"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Taufiq portfolio, back to top"><svg class="ico"><use href="#i-shield"/></svg><span>taufiq<em>@soc</em>:~$</span></a>
-    <nav class="links" aria-label="Primary">
+    <nav class="links" aria-label="Primary" data-lenis-prevent-horizontal>
       <a href="#projects" data-sec="projects">./projects</a>
       <a href="#experience" data-sec="experience">./experience</a>
       <a href="#certs" data-sec="certs">./certs</a>
@@ -321,9 +365,9 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
     <div class="term" role="img" aria-label="Terminal summary of lab detection results: brute force, LSASS access and scheduled task detected; history clearing caught only by a generic rule; registry run-key persistence produced no alert.">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>wazuh-alerts — analyst</span></div>
       <div class="term-body" aria-hidden="true">
-        <div><span class="p">$ whoami</span></div>
+        <div><span class="p">$ </span><span class="p tl-type">whoami</span></div>
         <div>blue-team · detection-engineering · CTI</div>
-        <div><span class="p">$ cat</span> lab/detections.log</div>
+        <div><span class="p">$ </span><span class="tl-type"><span class="p">cat</span> lab/detections.log</span></div>
         <div class="log">
           <span class="id">[T1110]</span><span>RDP brute force</span><span class="ok">DETECTED</span>
           <span class="id">[T1003.001]</span><span>LSASS access</span><span class="ok">DETECTED</span>
@@ -348,7 +392,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   <section class="wrap explorer" id="projects" aria-label="Projects">
     <div class="card side">
       <h2>./projects</h2>
-      <div class="plist" id="plist" role="tablist" aria-orientation="vertical" aria-label="Choose a project"></div>
+      <div class="plist" id="plist" role="tablist" aria-orientation="vertical" aria-label="Choose a project" data-lenis-prevent-horizontal></div>
       <noscript><ul style="margin:0;padding-left:18px;color:var(--sec)"><li><a href="https://github.com/taufiqbo/SOC_LAB">SOC Home Lab</a></li><li>M365 Incident Response (anonymised)</li><li><a href="https://github.com/taufiqbo/cyberHealth-Check">CyberHealth Runner</a></li><li><a href="https://github.com/taufiqbo/Post_Quantum_Computing-Migration_tool">PQC Migration Scanner</a></li><li><a href="https://github.com/taufiqbo/f1-tracker">F1 Tracker</a> and more</li></ul><p style="color:var(--muted);font-size:12.5px;margin-top:10px">Turn on JavaScript to browse the case studies.</p></noscript>
     </div>
     <div class="card panel" id="panel" role="tabpanel" aria-live="polite"></div>
@@ -359,17 +403,17 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
     <h2 class="big" id="xp-h">Internship at Bintara Solutions</h2>
     <p class="lede">Technical Solutions Cybersecurity Intern · Jul 2026 – Jan 2027</p>
     <div class="xp">
-      <article class="card feature"><h3><svg class="ico"><use href="#i-lock"/></svg>Microsoft 365 incident response</h3><p>Led the investigation of a Microsoft 365 compromise for a university client. Traced a compromised staff account to an attacker-created Global Admin and a malicious app registration with broad Graph permissions (User, Domain and Directory.ReadWrite.All), which carried out 10,000+ user-deletion operations. Worked from Purview and Entra ID audit and sign-in logs. My incident report and remediation plan were approved by the Managing Director.</p><a class="btn sm" href="#projects" data-open="m365">&gt; Read the case study<svg class="ico"><use href="#i-arrow"/></svg></a></article>
-      <article class="card"><h3><svg class="ico"><use href="#i-bolt"/></svg>Threat Radar</h3><p>A Microsoft 365 Copilot agent that writes a weekly threat briefing from NACSA, NVD and vendor advisories for the company's stack and the Managing Director.</p></article>
-      <article class="card"><h3><svg class="ico"><use href="#i-fire"/></svg>FortiGate 60F rollout plan</h3><p>Helped plan a FortiGate rollout for 15–20 users with the director and my supervisor: VLANs, firewall policies, guest web filtering and dual-WAN failover.</p></article>
-      <article class="card"><h3><svg class="ico"><use href="#i-mail"/></svg>Email defence</h3><p>Moved Microsoft Defender for Office 365 to the Strict preset with a tuned block list to cut spam and phishing.</p></article>
-      <article class="card"><h3><svg class="ico"><use href="#i-gear"/></svg>Ops automation</h3><p>Supported Active Directory and device-security requests, and automated daily task reporting with Power Automate.</p></article>
+      <article class="card feature spot"><h3><svg class="ico"><use href="#i-lock"/></svg>Microsoft 365 incident response</h3><p>Led the investigation of a Microsoft 365 compromise for a university client. Traced a compromised staff account to an attacker-created Global Admin and a malicious app registration with broad Graph permissions (User, Domain and Directory.ReadWrite.All), which carried out 10,000+ user-deletion operations. Worked from Purview and Entra ID audit and sign-in logs. My incident report and remediation plan were approved by the Managing Director.</p><a class="btn sm" href="#projects" data-open="m365">&gt; Read the case study<svg class="ico"><use href="#i-arrow"/></svg></a></article>
+      <article class="card spot"><h3><svg class="ico"><use href="#i-bolt"/></svg>Threat Radar</h3><p>A Microsoft 365 Copilot agent that writes a weekly threat briefing from NACSA, NVD and vendor advisories for the company's stack and the Managing Director.</p></article>
+      <article class="card spot"><h3><svg class="ico"><use href="#i-fire"/></svg>FortiGate 60F rollout plan</h3><p>Helped plan a FortiGate rollout for 15–20 users with the director and my supervisor: VLANs, firewall policies, guest web filtering and dual-WAN failover.</p></article>
+      <article class="card spot"><h3><svg class="ico"><use href="#i-mail"/></svg>Email defence</h3><p>Moved Microsoft Defender for Office 365 to the Strict preset with a tuned block list to cut spam and phishing.</p></article>
+      <article class="card spot"><h3><svg class="ico"><use href="#i-gear"/></svg>Ops automation</h3><p>Supported Active Directory and device-security requests, and automated daily task reporting with Power Automate.</p></article>
     </div>
     <div class="gallery" id="gallery-work"></div>
   </section>
 
   <section class="wrap section lower" id="certs" aria-label="Certifications and events">
-    <div class="card">
+    <div class="card spot">
       <span class="label">03 // certifications</span>
       <h2 class="big">Certifications &amp; training</h2>
       <p class="sublbl">EARNED</p>
@@ -378,7 +422,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
       <div class="chips"><span class="cchip prog">Google Cybersecurity Certificate</span><span class="cchip prog">Fortinet NSE 2</span></div>
       <p style="color:var(--sec);font-size:13px">Vendor training: Fortinet Security Operations (FortiSIEM, FortiSOAR), Fortra Offensive Red Teaming, Fortinet SASE. Practice on TryHackMe, LetsDefend, CyberDefenders and Cisco Networking Academy.</p>
     </div>
-    <div class="card">
+    <div class="card spot">
       <span class="label">04 // community</span>
       <h2 class="big">Events 2026</h2>
       <div class="events">
@@ -405,7 +449,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
 </main>
 <footer class="wrap">© 2026 Mohamad Taufiq Bin Mohammad Fuad · built for the blue team</footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden data-lenis-prevent>
   <div class="lb-in">
     <div class="lb-top"><span>evidence_viewer // image</span><button type="button" id="lb-close" aria-label="Close image viewer">Close ×</button></div>
     <img id="lb-img" alt="">
@@ -413,6 +457,14 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   </div>
 </div>
 
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/SplitText.min.js"></script>
+<script src="js/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="js/vendor/DrawSVGPlugin.min.js"></script>
+<script src="js/vendor/Flip.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
 <script>
 'use strict';
 /* ---------- content ---------- */
@@ -496,7 +548,8 @@ const PROJECTS = [
       ['[04]','Purview: the app was added by the new Global Admin','MATCH','ok'],
       ['[05]','Purview: that Global Admin was created from a staff IT account','MATCH','ok'],
       ['[06]','Sign-ins: 783 attempts from 428 outside IPs, legacy auth (ROPC), no MFA prompt','ENTRY','no']],
-      end:'compromised account → rogue Global Admin → malicious app → mass deletion'},
+      end:'attack path reconstructed ↓'},
+    chain:[['[06]','Staff IT account','Legacy sign-in, no MFA','no'],['[05]','Rogue Global Admin','Created from that account','gen'],['[02–04]','Malicious app','Directory.ReadWrite.All','no'],['[01]','Mass deletion','10,700+ operations','no']],
     cards:[
       ['cross','Investigation','Worked backwards from the deletions in Purview to the identities behind them, matched the app identity to its registration in Entra ID by ID, then followed each creation event back to the first account involved.'],
       ['layers','Evidence',['10,700+ deletion and 2,700+ creation operations','Graph read/write on users, domains and directory','783 sign-ins: 166 succeeded, 617 failed, 187 lockouts']],
@@ -647,82 +700,172 @@ function caseTerm(t){
     h('div',{class:'term-bar','aria-hidden':'true'},h('i'),h('i'),h('i'),h('span',null,t.file)),
     h('div',{class:'term-body'},
       h('div',null,h('span',{class:'p'},'$ '),t.cmd),
-      h('div',{class:'log'+(t.rows.some(r=>r[2])?'':' two')},t.rows.flatMap(([id,txt,st,stc])=>[h('span',{class:'id'},id),h('span',null,txt),st?h('span',{class:stc||'note'},st):null])),
+      h('div',{class:'log'+(t.rows.some(r=>r[2])?'':' two')},t.rows.flatMap(([id,txt,st,stc],r)=>[
+        h('span',{class:'id','data-row':r},id),h('span',{'data-row':r},txt),
+        st?h('span',{class:stc||'note','data-row':r,'data-st':''},st):null])),
       h('div',null,h('span',{class:'p'},'> '),h('span',{class:'end'},t.end))));
+}
+
+function chainSvg(){
+  const w=h('span',{class:'conn','aria-hidden':'true'});
+  w.innerHTML='<svg viewBox="0 0 30 12"><path class="line" d="M1 6H27"/><path class="ah" d="M23 2l4 4-4 4"/></svg>';
+  return w;
+}
+function attackChain(chain){
+  const label='Attack path: '+chain.map(n=>n[1]).join(' → ');
+  const nodes=chain.flatMap(([ref,title,sub,tone],i)=>[
+    i?chainSvg():null,
+    h('div',{class:'cnode '+tone},h('span',{class:'ref'},ref),h('b',null,title),h('small',null,sub))]);
+  return h('div',{class:'chain',role:'img','aria-label':label},
+    h('span',{class:'chain-lbl','aria-hidden':'true'},'attack path // reconstructed from the logs'),
+    h('div',{class:'chain-row','aria-hidden':'true'},nodes));
+}
+
+/* ---------- deep links: #projects/<id>/<case> ---------- */
+function linkFor(pi,ci){
+  const p=PROJECTS[pi];
+  return '#projects/'+p.id+(p.cases&&p.cases.length>1?'/'+(ci+1):'');
+}
+function setHash(){ history.replaceState(null,'',linkFor(state.p,state.c)); }
+function readHash(){
+  const m=location.hash.match(/^#projects\/([a-z0-9]+)(?:\/(\d+))?$/);
+  if(!m)return false;
+  const i=PROJECTS.findIndex(p=>p.id===m[1]);
+  if(i<0)return false;
+  state.p=i;
+  const n=PROJECTS[i].cases?PROJECTS[i].cases.length:1;
+  state.c=Math.min(Math.max((+m[2]||1)-1,0),n-1);
+  return true;
 }
 
 /* ---------- explorer ---------- */
 const state={p:0,c:0};
 const plist=document.getElementById('plist'), panel=document.getElementById('panel');
+const pind=h('span',{class:'ind pind','aria-hidden':'true'});
+
+function selectProject(i,focus){
+  const changed=i!==state.p;
+  state.p=i;state.c=0;
+  renderList();renderPanel({user:true,projectChanged:changed});setHash();
+  if(focus)plist.children[i].focus();
+}
 
 function renderList(){
-  plist.replaceChildren(...PROJECTS.map((p,i)=>{
-    const b=h('button',{type:'button',class:'pbtn',role:'tab',id:'ptab-'+p.id,'aria-controls':'panel','aria-selected':String(i===state.p),tabindex:i===state.p?'0':'-1'},
-      icon(p.icon), h('span',null,h('b',null,p.name),h('small',null,p.sub)));
-    b.addEventListener('click',()=>{state.p=i;state.c=0;renderList();renderPanel();});
-    b.addEventListener('keydown',e=>{
-      const n=PROJECTS.length;let j=null;
-      if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%n;
-      else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+n)%n;
-      if(j!==null){e.preventDefault();state.p=j;state.c=0;renderList();renderPanel();plist.children[j].focus();}
-    });
-    return b;
-  }));
+  if(!plist.children.length){
+    plist.append(...PROJECTS.map((p,i)=>{
+      const b=h('button',{type:'button',class:'pbtn spot',role:'tab',id:'ptab-'+p.id,'aria-controls':'panel'},
+        icon(p.icon), h('span',null,h('b',null,p.name),h('small',null,p.sub)));
+      b.addEventListener('click',()=>selectProject(i));
+      b.addEventListener('keydown',e=>{
+        const n=PROJECTS.length;let j=null;
+        if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%n;
+        else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+n)%n;
+        if(j!==null){e.preventDefault();selectProject(j,true);}
+      });
+      return b;
+    }));
+  }
+  [...plist.children].forEach((b,i)=>{b.setAttribute('aria-selected',String(i===state.p));b.tabIndex=i===state.p?0:-1;});
+  Motion.moveInd(pind,plist.children[state.p]);
   panel.setAttribute('aria-labelledby','ptab-'+PROJECTS[state.p].id);
 }
 
-function renderPanel(){
+function copyLinkBtn(){
+  const b=h('button',{type:'button',class:'btn sm'},icon('link'),h('span',null,'Copy link'));
+  b.addEventListener('click',async()=>{
+    const url=location.origin+location.pathname+linkFor(state.p,state.c);
+    let ok=false;
+    try{await navigator.clipboard.writeText(url);ok=true;}catch(e){}
+    b.lastChild.textContent=ok?'Link copied ✓':'Copy failed';
+    setTimeout(()=>{b.lastChild.textContent='Copy link';},1800);
+  });
+  return b;
+}
+
+function buildCase(p,c){
+  const main=h('div',{class:'card case-main'},
+    h('h3',null,h('span',{class:'k'},c.k+' '),c.title),
+    h('p',{class:'csub'},c.sub),
+    c.term?caseTerm(c.term):h('div',{class:'shots'+(c.shots.length===1?' one':'')},c.shots.slice(0,2).map(s=>shotBtn(s))),
+    c.chain?attackChain(c.chain):null,
+    c.shots&&c.shots.length>2?h('div',{class:'thumbs'},h('span',{class:'lbl'},'+ more evidence:'),c.shots.slice(2).map(s=>shotBtn(s,'thumb'))):null,
+    h('div',{class:'info'},c.cards.map(([ic,t,body])=>h('div',{class:'icard spot'},h('h4',null,icon(ic),t),
+      Array.isArray(body)?h('ul',null,body.map(x=>h('li',null,x))):h('p',null,body)))));
+
+  const side=h('div',{class:'case-side'},
+    h('div',{class:'card box spot'},h('h4',null,icon('cross'),c.sideTitle),
+      h('div',{class:'map'},c.map.map(([id,label,st,stc,on])=>h('div',{class:'mrow'+(on?' on':'')},
+        h('span',{class:'chip'+(c.chip?' '+c.chip:'')},id),h('span',null,label),
+        st?h('span',{class:'st '+(stc||'note')},st):null)))),
+    h('div',{class:'card box spot'},h('h4',null,icon('bulb'),'Key Takeaways'),
+      h('ul',{class:'take'},c.take.map(t=>h('li',null,icon('check'),h('span',null,t))))));
+
+  return h('div',{class:'case',id:'case',role:'tabpanel','aria-labelledby':'ctab-'+state.c},main,side);
+}
+
+function selectCase(i,focus){
+  state.c=i;renderPanel({user:true});setHash();
+  if(focus)document.getElementById('ctab-'+i).focus();
+}
+
+function renderPanel(opts){
+  opts=opts||{};
   const p=PROJECTS[state.p];
+  const tabs=panel.querySelector('.tabs');
+
+  // same project, different case: keep the header and tabs, slide the indicator
+  if(panel.dataset.p===String(state.p)&&tabs&&p.cases){
+    [...tabs.children].forEach((b,i)=>{if(b.classList.contains('tab')){b.setAttribute('aria-selected',String(i===state.c));b.tabIndex=i===state.c?0:-1;}});
+    Motion.moveInd(tabs.querySelector('.tind'),tabs.children[state.c]);
+    panel.querySelector('.case').replaceWith(buildCase(p,p.cases[state.c]));
+    Motion.panel(panel,opts);
+    return;
+  }
+  panel.dataset.p=String(state.p);
+
   const head=h('div',{class:'phead'},
     h('div',null,
       h('div',{class:'ptitle'},h('h2',null,h('span',{class:'num'},p.num+' // '),p.name), p.badge?h('span',{class:'badge '+p.badge[1]},p.badge[0]):null),
       h('p',{class:'pdesc'},p.desc)),
-    p.link?h('a',{class:'btn sm',href:p.link[0],target:'_blank',rel:'noopener noreferrer'},icon('github'),p.link[1],icon('arrow')):null,
-    p.pending?h('span',{class:'pending'},'['+p.pending+']'):null);
+    h('div',{class:'phead-actions'},
+      p.link?h('a',{class:'btn sm',href:p.link[0],target:'_blank',rel:'noopener noreferrer'},icon('github'),p.link[1],icon('arrow')):null,
+      p.pending?h('span',{class:'pending'},'['+p.pending+']'):null,
+      copyLinkBtn()));
 
   if(p.list){
     const rows=p.list.map(([t,d,tag,url])=>h('div',{class:'wrow'},h('b',null,t),h('span',null,d),
       url?h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},'GitHub ↗'):h('span',{class:'tagx'},tag)));
     panel.replaceChildren(head,h('div',{class:'wlist'},rows));
+    Motion.panel(panel,{...opts,projectChanged:true});
     return;
   }
 
-  const tabs=h('div',{class:'tabs',role:'tablist','aria-label':p.name+' case studies'},
+  const tind=h('span',{class:'ind tind','aria-hidden':'true'});
+  const tabEls=h('div',{class:'tabs',role:'tablist','aria-label':p.name+' case studies'},
     p.cases.map((c,i)=>{
-      const b=h('button',{type:'button',class:'tab',role:'tab',id:'ctab-'+i,'aria-selected':String(i===state.c),'aria-controls':'case',tabindex:i===state.c?'0':'-1'},icon(c.icon),c.tab);
-      b.addEventListener('click',()=>{state.c=i;renderPanel();document.getElementById('ctab-'+i).focus();});
+      const b=h('button',{type:'button',class:'tab',role:'tab',id:'ctab-'+i,'aria-selected':String(i===state.c),'aria-controls':'case',tabindex:i===state.c?'0':'-1'},icon(c.icon),h('span',null,c.tab));
+      b.addEventListener('click',()=>selectCase(i,true));
       b.addEventListener('keydown',e=>{
         const n=p.cases.length;let j=null;
         if(e.key==='ArrowRight')j=(i+1)%n;else if(e.key==='ArrowLeft')j=(i-1+n)%n;
-        if(j!==null){e.preventDefault();state.c=j;renderPanel();document.getElementById('ctab-'+j).focus();}
+        if(j!==null){e.preventDefault();selectCase(j,true);}
       });
       return b;
     }));
+  tabEls.children[state.c].append(tind);
 
-  const c=p.cases[state.c];
-  const main=h('div',{class:'card case-main'},
-    h('h3',null,h('span',{class:'k'},c.k+' '),c.title),
-    h('p',{class:'csub'},c.sub),
-    c.term?caseTerm(c.term):h('div',{class:'shots'+(c.shots.length===1?' one':'')},c.shots.slice(0,2).map(s=>shotBtn(s))),
-    c.shots&&c.shots.length>2?h('div',{class:'thumbs'},h('span',{class:'lbl'},'+ more evidence:'),c.shots.slice(2).map(s=>shotBtn(s,'thumb'))):null,
-    h('div',{class:'info'},c.cards.map(([ic,t,body])=>h('div',{class:'icard'},h('h4',null,icon(ic),t),
-      Array.isArray(body)?h('ul',null,body.map(x=>h('li',null,x))):h('p',null,body)))));
-
-  const side=h('div',{class:'case-side'},
-    h('div',{class:'card box'},h('h4',null,icon('cross'),c.sideTitle),
-      h('div',{class:'map'},c.map.map(([id,label,st,stc,on])=>h('div',{class:'mrow'+(on?' on':'')},
-        h('span',{class:'chip'+(c.chip?' '+c.chip:'')},id),h('span',null,label),
-        st?h('span',{class:'st '+(stc||'note')},st):null)))),
-    h('div',{class:'card box'},h('h4',null,icon('bulb'),'Key Takeaways'),
-      h('ul',{class:'take'},c.take.map(t=>h('li',null,icon('check'),h('span',null,t))))));
-
-  panel.replaceChildren(head,tabs,h('div',{class:'case',id:'case',role:'tabpanel','aria-labelledby':'ctab-'+state.c},main,side));
+  panel.replaceChildren(head,tabEls,buildCase(p,p.cases[state.c]));
+  Motion.panel(panel,{...opts,projectChanged:true});
 }
 
-document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',()=>{
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
   const i=PROJECTS.findIndex(p=>p.id===a.dataset.open);
-  if(i>=0){state.p=i;state.c=0;renderList();renderPanel();}
+  if(i>=0){selectProject(i);Motion.scrollTo(document.getElementById('projects'));}
 }));
+addEventListener('hashchange',()=>{
+  if(readHash()){renderList();renderPanel({user:true,projectChanged:true});Motion.scrollTo(document.getElementById('projects'));}
+});
 
 /* ---------- galleries ---------- */
 document.getElementById('gallery-work').replaceChildren(...WORK.map(s=>shotBtn(s)));
@@ -731,8 +874,8 @@ document.getElementById('gallery-community').replaceChildren(...COMMUNITY.map(s=
 /* ---------- lightbox ---------- */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),lbClose=document.getElementById('lb-close');
 let lbReturn=null;
-function openLB(src,cap,from){lbReturn=from;lbImg.src=src;lbImg.alt=cap;lbCap.textContent=cap;lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';lbClose.focus();}
-function closeLB(){lb.classList.remove('open');lb.hidden=true;lbImg.removeAttribute('src');document.body.style.overflow='';if(lbReturn)lbReturn.focus();}
+function openLB(src,cap,from){lbReturn=from;lbImg.src=src;lbImg.alt=cap;lbCap.textContent=cap;lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';Motion.lock(true);lbClose.focus();}
+function closeLB(){lb.classList.remove('open');lb.hidden=true;lbImg.removeAttribute('src');document.body.style.overflow='';Motion.lock(false);if(lbReturn)lbReturn.focus();}
 lbClose.addEventListener('click',closeLB);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
 lb.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='Tab'){e.preventDefault();lbClose.focus();}});
@@ -744,7 +887,11 @@ const io=new IntersectionObserver(es=>{
 },{rootMargin:'-40% 0px -55% 0px'});
 ['projects','experience','certs','contact'].forEach(id=>io.observe(document.getElementById(id)));
 
+/* ---------- start ---------- */
+const deepLinked=readHash();
 renderList();renderPanel();
+Motion.init();
+if(deepLinked)requestAnimationFrame(()=>document.getElementById('projects').scrollIntoView());
 </script>
 </body>
 </html>
