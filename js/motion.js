@@ -43,7 +43,9 @@
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     intro = tl;
 
-    const split = SplitText.create('#name', { type: 'chars', mask: 'chars' });
+    // split into words as well as letters, so a line can only break between words
+    const split = SplitText.create('#name', { type: 'words, chars', mask: 'chars' });
+    tl.eventCallback('onComplete', () => split.revert()); // back to plain text once the intro is done
     tl.from('.portrait img', { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power2.inOut' }, 0)
       .from('.portrait', { autoAlpha: 0, scale: 0.96, duration: 0.6 }, 0)
       .from('.hero .status', { autoAlpha: 0, y: 10, duration: 0.4 }, 0.15)
