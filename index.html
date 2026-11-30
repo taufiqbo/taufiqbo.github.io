@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FD07F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="js/vendor/lenis.css">
 <script>
 /* hide the hero until the intro animation is ready; never longer than 2.5 s */
@@ -35,7 +35,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
 *{box-sizing:border-box}
 html{scroll-padding-top:84px}
 html:not(.lenis){scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 var(--mono);
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.65 var(--sans);
   background-image:linear-gradient(rgba(63,208,127,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(63,208,127,.035) 1px,transparent 1px);background-size:44px 44px}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
@@ -51,10 +51,10 @@ h1,h2,h3,h4,p{margin:0}
 /* NAV */
 .nav{position:sticky;top:0;z-index:30;background:rgba(7,16,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:64px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.2px}
 .brand .ico{width:30px;height:30px;color:var(--green);stroke-width:2}
 .brand em{font-style:normal;color:var(--green)}
-.links{display:flex;flex-wrap:wrap;gap:4px 34px;font-size:17px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:4px 30px;font-size:15px;font-weight:500}
 .links a{white-space:nowrap}
 .links a{position:relative;padding:18px 2px;color:var(--sec)}
 .links a:hover{color:var(--text)}
@@ -101,13 +101,13 @@ h1,h2,h3,h4,p{margin:0}
 .stat{display:flex;align-items:center;gap:18px;padding:6px 26px;border-left:1px solid var(--line2)}
 .stat:first-child{border-left:0}
 .stat .ico{width:38px;height:38px;color:var(--green);stroke-width:1.6}
-.stat strong{display:block;font-size:30px;line-height:1.1;color:var(--green);font-weight:800}
-.stat span{font-size:13px;color:var(--sec)}
+.stat strong{display:block;font-size:30px;line-height:1.1;color:var(--text);font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13.5px;line-height:1.4;color:var(--sec);margin-top:4px}
 
 /* PROJECT EXPLORER */
 .explorer{display:grid;grid-template-columns:262px minmax(0,1fr);gap:22px;align-items:start}
-.side{padding:18px 14px;position:sticky;top:84px}
-.side h2{font-size:21px;color:var(--green);padding:0 8px 14px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.side{padding:0;position:sticky;top:84px}
+.side h2{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:6px 2px 12px}
 .plist{display:flex;flex-direction:column;gap:10px;isolation:isolate}
 .pbtn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);min-height:64px;transition:border-color .15s,background .15s}
 .pbtn:hover{border-color:var(--line2)}
@@ -139,16 +139,16 @@ h1,h2,h3,h4,p{margin:0}
 .pbtn>:not(.ind),.tab>:not(.ind){position:relative;z-index:1}
 .pind{border:1.5px solid var(--green);background:var(--green-bg)}
 .tind{background:var(--green)}
-.case{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
-.case-main{padding:16px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px}
+.case-main{padding:0;min-width:0}
 .case-main h3{font-size:clamp(18px,1.8vw,22px);font-weight:800}
 .case-main h3 .k{color:var(--green)}
 .case-main .csub{color:var(--sec);margin:2px 0 14px}
-.shots{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.shots{display:grid;grid-template-columns:1fr;gap:16px}
 .shots.one{grid-template-columns:1fr}
-.shot{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#fff;text-align:left;transition:border-color .15s,transform .15s}
+.shot{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--bg2);text-align:left;transition:border-color .15s,transform .15s}
 .shot:hover{border-color:var(--green);transform:translateY(-2px)}
-.shot img{width:100%;height:220px;object-fit:cover;object-position:top left;background:#fff}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;padding:12px;background:#0A120D}
 .shots.one .shot img{height:auto;max-height:520px;object-fit:contain;background:#0A120D}
 .cterm .term-bar span{margin-right:52px;font-size:13px}
 .cterm .term-body{font-size:13.5px}
@@ -159,44 +159,42 @@ h1,h2,h3,h4,p{margin:0}
 .shot .cap{display:block;background:#0E1A13;color:var(--text);padding:8px 12px;font-size:12.5px;border-top:1px solid var(--line2)}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
 .thumbs .lbl{font-size:12px;color:var(--muted);margin-right:4px}
-.thumb{width:92px;height:58px;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff}
+.thumb{width:132px;height:80px;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#0A120D}
 .thumb:hover{border-color:var(--green)}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.icard{padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.icard{padding:16px 0 0;border-top:1px solid var(--line2)}
 .icard h4{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:8px}
-.icard h4 .ico{width:24px;height:24px;color:var(--green)}
-.icard p,.icard li{font-size:13px;color:var(--sec)}
+.icard h4 .ico{width:20px;height:20px;color:var(--sec)}
+.icard p,.icard li{font-size:14.5px;color:var(--sec)}
 .icard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .icard li{display:flex;gap:9px}
-.icard li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;background:var(--green);border-radius:1px}
+.icard li::before{content:"";flex:none;width:5px;height:5px;margin-top:9px;background:var(--muted);border-radius:50%}
 .case-side{display:flex;flex-direction:column;gap:16px}
 .box{padding:16px}
 .box h4{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.box h4 .ico{width:26px;height:26px;color:var(--green)}
+.box h4 .ico{width:22px;height:22px;color:var(--sec)}
 .map{display:flex;flex-direction:column;gap:6px}
-.mrow{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:7px 10px;border:1px solid transparent;border-radius:8px;font-size:13px}
-.mrow.on{border:1.5px solid var(--green);background:var(--green-bg)}
-.chip{font-size:12px;font-weight:600;color:var(--amber);border:1.5px solid var(--amber);border-radius:5px;padding:1px 7px;white-space:nowrap;text-align:center;min-width:92px}
-.chip.g{color:var(--green);border-color:var(--green)}
-.chip.b{color:var(--blue);border-color:var(--blue)}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:8px 10px;border:1px solid transparent;border-radius:8px;font-size:14px}
+.mrow.on{border:1px solid var(--line2);background:var(--card2)}
+.chip{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--sec);border:1px solid var(--line2);border-radius:5px;padding:1px 7px;white-space:nowrap;text-align:center;min-width:92px}
 .chip.r{color:var(--red);border-color:var(--red)}
 .mrow .st{grid-column:2;font-size:11.5px;font-weight:700;letter-spacing:.4px}
 .st.ok{color:var(--green)}.st.gen{color:var(--amber)}.st.no{color:var(--red)}.st.note{color:var(--muted);font-weight:500;letter-spacing:0}
 .take{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.take li{display:flex;gap:12px;font-size:13px;color:var(--sec)}
+.take li{display:flex;gap:12px;font-size:14.5px;color:var(--sec)}
 .take .ico{width:22px;height:22px;color:var(--green);stroke-width:2.6}
 .wlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:6px 24px;padding:16px 18px;border-top:1px solid var(--line);align-items:center;background:var(--bg2)}
 .wrow:first-child{border-top:0}
 .wrow b{font-weight:700}
-.wrow span{color:var(--sec);font-size:13px}
+.wrow span{color:var(--sec);font-size:14.5px}
 .wrow a{color:var(--green);font-weight:600;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
 .wrow .tagx{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:1px 7px}
 
 /* LOWER SECTIONS */
 .section{padding-top:72px}
-.label{display:block;color:var(--green);font-weight:700;font-size:14px;margin-bottom:8px}
+.label{display:block;font-family:var(--mono);color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
 .section h2.big{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.5px}
 .lede{color:var(--sec);margin-top:4px}
 .xp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
@@ -206,18 +204,18 @@ h1,h2,h3,h4,p{margin:0}
 .xp .feature .btn{margin-top:12px}
 .xp h3{font-size:16px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
 .xp h3 .ico{color:var(--green);width:22px;height:22px}
-.xp p{color:var(--sec);font-size:13px}
+.xp p{color:var(--sec);font-size:14.5px}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
-.gallery .shot img{height:190px;object-position:center}
+.gallery .shot img{height:190px;aspect-ratio:auto;object-fit:cover;object-position:center;padding:0}
 .lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
 .lower>.card{padding:24px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
-.cchip{padding:7px 14px;border:1px solid var(--green-d);background:var(--green-bg);border-radius:8px;font-size:13px}
+.cchip{padding:7px 14px;border:1px solid var(--line2);background:var(--bg2);border-radius:8px;font-size:14px}
 .cchip.prog{border-style:dashed;border-color:var(--line2);background:transparent;color:var(--sec)}
 .sublbl{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:12px}
-.events{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:start}
-.events ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--sec)}
-.events .shot img{height:200px;object-position:center}
+.events{display:grid;grid-template-columns:1fr;gap:14px;align-items:start;margin-top:14px}
+.events ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--sec)}
+.events .shot img{height:170px;aspect-ratio:auto;object-fit:cover;object-position:center;padding:0}
 /* ATTACK CHAIN (M365 case) */
 .chain{margin-top:16px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:#0A120D}
 .chain-lbl{display:block;font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:12px}
@@ -230,7 +228,7 @@ h1,h2,h3,h4,p{margin:0}
 .cnode small{display:block;font-size:11.5px;color:var(--sec);line-height:1.4}
 .conn{display:flex;justify-content:center}
 .conn svg{width:30px;height:12px;overflow:visible;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contact{margin:72px 0 0;padding:40px;border:1.5px solid var(--green-d);background:linear-gradient(var(--green-bg),var(--green-bg));border-radius:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact{margin:72px 0 0;padding:40px;border:1px solid var(--line2);background:var(--card);border-radius:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .contact h2{font-size:clamp(24px,2.6vw,34px);font-weight:800}
 .contact p{color:var(--sec);margin-top:6px}
 footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
@@ -268,18 +266,28 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
 @media (max-width:680px){
   .wrap{width:calc(100% - 28px)}
   .hero{grid-template-columns:1fr;padding-top:20px}
-  .portrait{max-width:260px}
+  .portrait{max-width:150px;padding:10px}
+  .portrait::before,.portrait::after,.portrait span::before,.portrait span::after{width:22px;height:22px}
   .nav-in{padding:8px 0}
   .links a{padding:8px 2px}
   .links a.active::after{bottom:-2px}
-  .stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;padding:16px 4px}
+  .stat .ico{display:none}
+  .stat strong{font-size:24px}
   .stat{border-left:0;padding:6px 10px}
   .shots{grid-template-columns:1fr}
   .case-side{grid-template-columns:1fr}
   .panel{padding:16px}
-  .tab{flex-basis:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:1px;margin-left:-1px;margin-right:-1px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto}
+  .plist{mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .info{gap:20px}
   .wrow{grid-template-columns:1fr}
-  .xp,.gallery{grid-template-columns:1fr}
+  .xp{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery .shot img{height:120px}
+  .gallery .shot .cap{font-size:12px;padding:6px 10px}
   .events{grid-template-columns:1fr}
   .term-body{font-size:12.5px;padding:14px}
   .cterm .log{grid-template-columns:auto minmax(0,1fr)}
@@ -297,6 +305,26 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   .conn{height:26px}
   .conn svg{transform:rotate(90deg)}
 }
+/* mono is for data: terminal, IDs, statuses, tags */
+.term,.badge,.st,.pending,.tagx,.thumbs .lbl,.chain .ref,.chain-lbl,.sublbl,.status{font-family:var(--mono)}
+.hero h1{font-weight:800;letter-spacing:-1.5px}
+.hero .sub{font-weight:500;letter-spacing:-.3px}
+.ptitle h2{letter-spacing:-.5px}
+.case-main h3{letter-spacing:-.3px}
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px 32px;margin-top:24px}
+.sgroup{border-top:1px solid var(--line2);padding-top:14px}
+.sgroup h3{font-size:15px;font-weight:600;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13.5px;color:var(--sec);padding:4px 10px;border:1px solid var(--line2);border-radius:6px;background:var(--bg2)}
+/* CONTACT: email shown as text with a copy button */
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.events .tags{flex-direction:row}
+#gallery-community .shot{width:100%}
+.thumbs .lbl{flex-basis:100%;font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.mail{font-family:var(--mono);font-size:15px;color:var(--text);user-select:all}
+.copy{font-size:13px;color:var(--sec);border:1px solid var(--line2);border-radius:6px;padding:4px 10px;min-height:32px}
+.copy:hover{color:var(--green);border-color:var(--green)}
 /* spotlight: a soft glow that follows the cursor (set by js/motion.js).
    Repeated class only raises specificity above card background shorthands. */
 .spot.spot.spot{background-image:radial-gradient(360px circle at var(--mx,-999px) var(--my,-999px),rgba(63,208,127,.10),transparent 45%)}
@@ -338,12 +366,13 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Taufiq portfolio, back to top"><svg class="ico"><use href="#i-shield"/></svg><span>taufiq<em>@soc</em>:~$</span></a>
+    <a class="brand" href="#top" aria-label="Mohamad Taufiq, back to top"><svg class="ico"><use href="#i-shield"/></svg><span>Mohamad Taufiq</span></a>
     <nav class="links" aria-label="Primary" data-lenis-prevent-horizontal>
-      <a href="#projects" data-sec="projects">./projects</a>
-      <a href="#experience" data-sec="experience">./experience</a>
-      <a href="#certs" data-sec="certs">./certs</a>
-      <a href="#contact" data-sec="contact">./contact</a>
+      <a href="#projects" data-sec="projects">Projects</a>
+      <a href="#experience" data-sec="experience">Experience</a>
+      <a href="#skills" data-sec="skills">Skills</a>
+      <a href="#certs" data-sec="certs">Certifications</a>
+      <a href="#contact" data-sec="contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -357,7 +386,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
       <p class="sub">I find what default detections miss.</p>
       <p class="intro">Final-year Cyber Security student at MMU and cybersecurity intern at Bintara Solutions. I build detection labs, emulate attacks mapped to MITRE ATT&amp;CK, and write up each investigation the way a SOC analyst would.</p>
       <div class="actions">
-        <a class="btn primary" href="#projects">&gt; View projects</a>
+        <a class="btn primary" href="#projects">View projects<svg class="ico"><use href="#i-arrow"/></svg></a>
         <a class="btn" href="https://github.com/taufiqbo" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-github"/></svg>GitHub</a>
         <a class="btn" href="resume.pdf" download><svg class="ico"><use href="#i-download"/></svg>Download résumé</a>
       </div>
@@ -382,16 +411,16 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
 
   <div class="wrap">
     <div class="card stats" role="list" aria-label="Highlights">
-      <div class="stat" role="listitem"><svg class="ico"><use href="#i-monitor"/></svg><div><strong>4 / 7</strong><span>SOC lab phases complete</span></div></div>
-      <div class="stat" role="listitem"><svg class="ico"><use href="#i-target"/></svg><div><strong>5</strong><span>ATT&amp;CK techniques emulated</span></div></div>
-      <div class="stat" role="listitem"><svg class="ico"><use href="#i-layers"/></svg><div><strong>99</strong><span>automated tests across 2 tools</span></div></div>
-      <div class="stat" role="listitem"><svg class="ico"><use href="#i-users"/></svg><div><strong>15–20</strong><span>users in a FortiGate rollout I helped plan</span></div></div>
+      <div class="stat" role="listitem"><svg class="ico"><use href="#i-lock"/></svg><div><strong>10,000+</strong><span>user deletions traced in a real M365 incident</span></div></div>
+      <div class="stat" role="listitem"><svg class="ico"><use href="#i-target"/></svg><div><strong>5</strong><span>ATT&amp;CK techniques emulated in my lab</span></div></div>
+      <div class="stat" role="listitem"><svg class="ico"><use href="#i-monitor"/></svg><div><strong>4</strong><span>lab case studies with full evidence</span></div></div>
+      <div class="stat" role="listitem"><svg class="ico"><use href="#i-layers"/></svg><div><strong>99</strong><span>automated tests across 2 tools I built</span></div></div>
     </div>
   </div>
 
   <section class="wrap explorer" id="projects" aria-label="Projects">
-    <div class="card side">
-      <h2>./projects</h2>
+    <div class="side">
+      <h2>Projects</h2>
       <div class="plist" id="plist" role="tablist" aria-orientation="vertical" aria-label="Choose a project" data-lenis-prevent-horizontal></div>
       <noscript><ul style="margin:0;padding-left:18px;color:var(--sec)"><li><a href="https://github.com/taufiqbo/SOC_LAB">SOC Home Lab</a></li><li>M365 Incident Response (anonymised)</li><li><a href="https://github.com/taufiqbo/cyberHealth-Check">CyberHealth Runner</a></li><li><a href="https://github.com/taufiqbo/Post_Quantum_Computing-Migration_tool">PQC Migration Scanner</a></li><li><a href="https://github.com/taufiqbo/f1-tracker">F1 Tracker</a> and more</li></ul><p style="color:var(--muted);font-size:12.5px;margin-top:10px">Turn on JavaScript to browse the case studies.</p></noscript>
     </div>
@@ -399,11 +428,11 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   </section>
 
   <section class="wrap section" id="experience" aria-labelledby="xp-h">
-    <span class="label">02 // experience</span>
+    <span class="label">Experience</span>
     <h2 class="big" id="xp-h">Internship at Bintara Solutions</h2>
     <p class="lede">Technical Solutions Cybersecurity Intern · Jul 2026 – Jan 2027</p>
     <div class="xp">
-      <article class="card feature spot"><h3><svg class="ico"><use href="#i-lock"/></svg>Microsoft 365 incident response</h3><p>Led the investigation of a Microsoft 365 compromise for a university client. Traced a compromised staff account to an attacker-created Global Admin and a malicious app registration with broad Graph permissions (User, Domain and Directory.ReadWrite.All), which carried out 10,000+ user-deletion operations. Worked from Purview and Entra ID audit and sign-in logs. My incident report and remediation plan were approved by the Managing Director.</p><a class="btn sm" href="#projects" data-open="m365">&gt; Read the case study<svg class="ico"><use href="#i-arrow"/></svg></a></article>
+      <article class="card feature spot"><h3><svg class="ico"><use href="#i-lock"/></svg>Microsoft 365 incident response</h3><p>Led the investigation of a Microsoft 365 compromise for a university client. Traced a compromised staff account to an attacker-created Global Admin and a malicious app registration with broad Graph permissions (User, Domain and Directory.ReadWrite.All), which carried out 10,000+ user-deletion operations. Worked from Purview and Entra ID audit and sign-in logs. My incident report and remediation plan were approved by the Managing Director.</p><a class="btn sm" href="#projects" data-open="m365">Read the case study<svg class="ico"><use href="#i-arrow"/></svg></a></article>
       <article class="card spot"><h3><svg class="ico"><use href="#i-bolt"/></svg>Threat Radar</h3><p>A Microsoft 365 Copilot agent that writes a weekly threat briefing from NACSA, NVD and vendor advisories for the company's stack and the Managing Director.</p></article>
       <article class="card spot"><h3><svg class="ico"><use href="#i-fire"/></svg>FortiGate 60F rollout plan</h3><p>Helped plan a FortiGate rollout for 15–20 users with the director and my supervisor: VLANs, firewall policies, guest web filtering and dual-WAN failover.</p></article>
       <article class="card spot"><h3><svg class="ico"><use href="#i-mail"/></svg>Email defence</h3><p>Moved Microsoft Defender for Office 365 to the Strict preset with a tuned block list to cut spam and phishing.</p></article>
@@ -412,9 +441,23 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
     <div class="gallery" id="gallery-work"></div>
   </section>
 
+  <section class="wrap section" id="skills" aria-labelledby="sk-h">
+    <span class="label">Skills</span>
+    <h2 class="big" id="sk-h">Tools I've used hands-on</h2>
+    <div class="skills">
+      <div class="sgroup"><h3>SIEM &amp; monitoring</h3><ul class="tags"><li>Wazuh</li><li>Sysmon</li><li>Windows Event Logs</li><li>Microsoft Purview</li><li>Alert triage</li><li>Log analysis</li><li>Incident response</li></ul></div>
+      <div class="sgroup"><h3>Detection engineering</h3><ul class="tags"><li>Wazuh rules</li><li>Sigma</li><li>MITRE ATT&amp;CK mapping</li></ul></div>
+      <div class="sgroup"><h3>Email &amp; cloud security</h3><ul class="tags"><li>Defender for Office 365</li><li>Entra ID</li><li>Exchange Online</li><li>SPF / DKIM / DMARC</li></ul></div>
+      <div class="sgroup"><h3>Network security</h3><ul class="tags"><li>Wireshark</li><li>PCAP forensics</li><li>Nmap</li><li>DNS &amp; TLS analysis</li><li>FortiGate</li><li>VLANs</li><li>IPSec VPN (StrongSwan)</li></ul></div>
+      <div class="sgroup"><h3>Threat emulation &amp; forensics</h3><ul class="tags"><li>Atomic Red Team</li><li>Mimikatz</li><li>Kali Linux</li><li>FTK Imager</li><li>Autopsy</li><li>Steghide</li></ul></div>
+      <div class="sgroup"><h3>Automation &amp; programming</h3><ul class="tags"><li>Python</li><li>Power Automate</li><li>M365 Copilot agents</li><li>Java</li><li>PHP</li><li>JavaScript</li></ul></div>
+      <div class="sgroup"><h3>Infrastructure &amp; data</h3><ul class="tags"><li>Docker</li><li>Proxmox VE</li><li>VirtualBox</li><li>Ubuntu Linux</li><li>SQL Server (RLS, TDE)</li><li>MySQL</li></ul></div>
+    </div>
+  </section>
+
   <section class="wrap section lower" id="certs" aria-label="Certifications and events">
     <div class="card spot">
-      <span class="label">03 // certifications</span>
+      <span class="label">Certifications</span>
       <h2 class="big">Certifications &amp; training</h2>
       <p class="sublbl">EARNED</p>
       <div class="chips"><span class="cchip">Fortinet NSE 1</span><span class="cchip">Huawei HCIA-AI V4.0</span><span class="cchip">SentinelOne Securing AI</span></div>
@@ -423,11 +466,11 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
       <p style="color:var(--sec);font-size:13px">Vendor training: Fortinet Security Operations (FortiSIEM, FortiSOAR), Fortra Offensive Red Teaming, Fortinet SASE. Practice on TryHackMe, LetsDefend, CyberDefenders and Cisco Networking Academy.</p>
     </div>
     <div class="card spot">
-      <span class="label">04 // community</span>
+      <span class="label">Community</span>
       <h2 class="big">Events 2026</h2>
       <div class="events">
-        <ul><li>&gt; CyberDSA</li><li>&gt; RawSec MiniCon</li><li>&gt; Tenable One CTF</li></ul>
         <div id="gallery-community"></div>
+        <ul class="tags"><li>CyberDSA</li><li>RawSec MiniCon</li><li>Tenable One CTF</li></ul>
       </div>
     </div>
   </section>
@@ -435,12 +478,14 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
   <section class="wrap" id="contact" aria-labelledby="ct-h">
     <div class="contact">
       <div>
-        <span class="label">$ ./connect.sh</span>
+        <span class="label">Contact</span>
         <h2 id="ct-h">Hiring for a SOC team?</h2>
-        <p>I graduate in December 2026 and I'm based in Selangor, Malaysia. Happy to walk through any lab report.</p>
+        <p>I graduate in December 2026 and I'm based in Selangor, Malaysia. Open to SOC and blue-team roles in 2027. Happy to walk through any lab report.</p>
+        <p class="mailrow"><span class="mail" id="mail">tadlin217@gmail.com</span><button type="button" class="copy" id="copy-mail">Copy email</button></p>
       </div>
       <div class="actions" style="margin-top:0">
         <a class="btn primary" href="mailto:tadlin217@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Email me</a>
+        <a class="btn" href="resume.pdf" download><svg class="ico"><use href="#i-download"/></svg>Résumé</a>
         <a class="btn" href="https://www.linkedin.com/in/mohamad-taufiq-mohammad-fuad-22561a24a" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a>
         <a class="btn" href="https://github.com/taufiqbo" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-github"/></svg>GitHub</a>
       </div>
@@ -471,7 +516,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:12.5px}
 const PROJECTS = [
 {
   id:'soc', icon:'layers', name:'SOC Home Lab', sub:'Detection & Response',
-  num:'01', badge:['FLAGSHIP','green'],
+  num:'01', badge:['FLAGSHIP','green'], pending:'phases 1–4 of 7 complete',
   desc:'A virtualised SOC on Proxmox: Wazuh SIEM, a Windows 10 endpoint with Sysmon, and an isolated Kali attacker. Each phase is written up as an analyst report with evidence, rule IDs and the gaps I found.',
   link:['https://github.com/taufiqbo/SOC_LAB','Read the lab reports'],
   cases:[
@@ -783,12 +828,12 @@ function copyLinkBtn(){
 }
 
 function buildCase(p,c){
-  const main=h('div',{class:'card case-main'},
+  const main=h('div',{class:'case-main'},
     h('h3',null,h('span',{class:'k'},c.k+' '),c.title),
     h('p',{class:'csub'},c.sub),
-    c.term?caseTerm(c.term):h('div',{class:'shots'+(c.shots.length===1?' one':'')},c.shots.slice(0,2).map(s=>shotBtn(s))),
+    c.term?caseTerm(c.term):h('div',{class:'shots'},shotBtn(c.shots[0])),
     c.chain?attackChain(c.chain):null,
-    c.shots&&c.shots.length>2?h('div',{class:'thumbs'},h('span',{class:'lbl'},'+ more evidence:'),c.shots.slice(2).map(s=>shotBtn(s,'thumb'))):null,
+    c.shots&&c.shots.length>1?h('div',{class:'thumbs'},h('span',{class:'lbl'},'More evidence'),c.shots.slice(1).map(s=>shotBtn(s,'thumb'))):null,
     h('div',{class:'info'},c.cards.map(([ic,t,body])=>h('div',{class:'icard spot'},h('h4',null,icon(ic),t),
       Array.isArray(body)?h('ul',null,body.map(x=>h('li',null,x))):h('p',null,body)))));
 
@@ -797,7 +842,7 @@ function buildCase(p,c){
       h('div',{class:'map'},c.map.map(([id,label,st,stc,on])=>h('div',{class:'mrow'+(on?' on':'')},
         h('span',{class:'chip'+(c.chip?' '+c.chip:'')},id),h('span',null,label),
         st?h('span',{class:'st '+(stc||'note')},st):null)))),
-    h('div',{class:'card box spot'},h('h4',null,icon('bulb'),'Key Takeaways'),
+    h('div',{class:'box take-box'},h('h4',null,icon('bulb'),'Key takeaways'),
       h('ul',{class:'take'},c.take.map(t=>h('li',null,icon('check'),h('span',null,t))))));
 
   return h('div',{class:'case',id:'case',role:'tabpanel','aria-labelledby':'ctab-'+state.c},main,side);
@@ -825,7 +870,7 @@ function renderPanel(opts){
 
   const head=h('div',{class:'phead'},
     h('div',null,
-      h('div',{class:'ptitle'},h('h2',null,h('span',{class:'num'},p.num+' // '),p.name), p.badge?h('span',{class:'badge '+p.badge[1]},p.badge[0]):null),
+      h('div',{class:'ptitle'},h('h2',null,p.name), p.badge?h('span',{class:'badge '+p.badge[1]},p.badge[0]):null),
       h('p',{class:'pdesc'},p.desc)),
     h('div',{class:'phead-actions'},
       p.link?h('a',{class:'btn sm',href:p.link[0],target:'_blank',rel:'noopener noreferrer'},icon('github'),p.link[1],icon('arrow')):null,
@@ -885,7 +930,15 @@ const navLinks=[...document.querySelectorAll('.links a')];
 const io=new IntersectionObserver(es=>{
   for(const e of es){if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.dataset.sec===e.target.id));}}
 },{rootMargin:'-40% 0px -55% 0px'});
-['projects','experience','certs','contact'].forEach(id=>io.observe(document.getElementById(id)));
+['projects','experience','skills','certs','contact'].forEach(id=>io.observe(document.getElementById(id)));
+
+/* ---------- copy email ---------- */
+document.getElementById('copy-mail').addEventListener('click',async e=>{
+  const b=e.currentTarget,txt=document.getElementById('mail').textContent;
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true;}catch(_){}
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C';setTimeout(()=>{b.textContent='Copy email';},1800);
+});
 
 /* ---------- start ---------- */
 const deepLinked=readHash();

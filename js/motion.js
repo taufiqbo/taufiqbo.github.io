@@ -88,38 +88,36 @@
   /* ---------- stats count up ---------- */
   function countUps() {
     document.querySelectorAll('.stat strong').forEach((el) => {
-      const parts = el.textContent.split(/(\d+)/);
-      const targets = parts.map((p, i) => (i % 2 ? +p : null));
-      const vals = targets.map((t) => (t == null ? null : 0));
-      const paint = () => { el.textContent = parts.map((p, i) => (i % 2 ? Math.round(vals[i]) : p)).join(''); };
+      // numbers may contain thousands separators, e.g. "10,000+"
+      const parts = el.textContent.split(/(\d[\d,]*)/);
+      const targets = parts.map((p, i) => (i % 2 ? +p.replace(/,/g, '') : null));
+      const commas = parts.map((p, i) => i % 2 && p.includes(','));
+      const fmt = (v, i) => { const n = Math.round(v); return commas[i] ? n.toLocaleString('en-US') : String(n); };
+      const obj = {};
+      targets.forEach((t, i) => { if (t != null) obj[i] = 0; });
+      const paint = () => { el.textContent = parts.map((p, i) => (i % 2 ? fmt(obj[i], i) : p)).join(''); };
       paint();
+      const to = {};
+      targets.forEach((t, i) => { if (t != null) to[i] = t; });
       ScrollTrigger.create({
         trigger: el, start: 'top 92%', once: true,
-        onEnter: () => {
-          const obj = Object.assign({}, vals);
-          const to = {};
-          targets.forEach((t, i) => { if (t != null) to[i] = t; });
-          gsap.to(obj, {
-            ...to, duration: 1.4, ease: 'power2.out', delay: intro && intro.isActive() ? 1.2 : 0.1,
-            onUpdate: () => { targets.forEach((t, i) => { if (t != null) vals[i] = obj[i]; }); paint(); }
-          });
-        }
+        onEnter: () => gsap.to(obj, { ...to, duration: 1.4, ease: 'power2.out', delay: intro && intro.isActive() ? 1.2 : 0.1, onUpdate: paint })
       });
     });
   }
 
   /* ---------- section reveals ---------- */
   function reveals() {
-    const sel = '.xp .card, .gallery .shot, .lower > .card, .events li, .contact, footer';
+    const sel = '.xp .card, .gallery .shot, .sgroup, .lower > .card, .contact, footer';
     gsap.set(sel, { autoAlpha: 0, y: 24 });
     ScrollTrigger.batch(sel, {
       start: 'top 90%', once: true,
       onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08, overwrite: true })
     });
-    gsap.set('.chips .cchip', { autoAlpha: 0, y: 8 });
-    ScrollTrigger.batch('.chips .cchip', {
+    gsap.set('.chips .cchip, .tags li', { autoAlpha: 0, y: 8 });
+    ScrollTrigger.batch('.chips .cchip, .tags li', {
       start: 'top 92%', once: true,
-      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.05, delay: 0.2, overwrite: true })
+      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.03, delay: 0.15, overwrite: true })
     });
   }
 
